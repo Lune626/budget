@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon budget</title>
+<meta name="description" content="Budget personnel mensuel : revenus, dépenses par catégorie, prévu contre réel, avec de petits chats qui rapportent vos dépenses. Les données restent dans votre navigateur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Mon budget</h1>
+  <div class="nav">
+    <button class="ico" id="prev" aria-label="Mois précédent">‹</button>
+    <b id="month"></b>
+    <button class="ico" id="next" aria-label="Mois suivant">›</button>
+  </div>
+  <div class="filmrow"><button class="filmb" id="filmBtn" type="button">🎬 Film du mois</button><button class="filmb day" id="dayBtn" type="button">🌞 La journée d’Omaï et Totoro</button><button class="filmb snd" type="button" data-snd="long">🔊 Son</button></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div id="demo" class="demo" hidden>Bienvenue ! Tout est à 0 € pour l’instant. Règle ton budget prévu par catégorie dans la colonne de droite (en bas de page), puis ajoute tes dépenses au fil du mois et tes revenus quand ils arrivent (bouton « Revenu »). Tout reste dans ce navigateur.</div>
+  <div class="main">
+    <div class="left">
+      <section class="res">
+        <div class="hero">
+          <div>
+            <label>Reste ce mois-ci (revenus − dépenses)</label>
+            <div class="big" id="rest"></div>
+            <p class="sub" id="restp"></p>
+          </div>
+          <div class="ringw" role="img" id="ringw"><div class="ring" id="ring"></div><div class="ringt"><b id="ringv"></b><span>du budget utilisé</span></div></div>
+        </div>
+        <div class="fcrow" id="fcrow" role="img"><div class="fatcat" role="button" tabindex="0" aria-label="Caresser le gros chat : budget par jour"><svg viewBox="0 0 100 90" aria-hidden="true"><ellipse id="fcShadow" cx="50" cy="86.5" rx="30" ry="3" fill="#000" opacity=".22"/><g id="fcBody" class="fcb"><g class="fcbr"><path d="M70 80 C92 82 95 58 80 50" stroke="url(#kfurO)" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="60" rx="30" ry="26" fill="url(#kfurO)"/><path d="M24 52 q6 3 7 10 M76 52 q-6 3 -7 10 M27 66 q5 2 6 8 M73 66 q-5 2 -6 8" stroke="#c2702f" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/><ellipse cx="50" cy="65" rx="17" ry="17" fill="#fff1dc"/><ellipse cx="39" cy="84" rx="8" ry="4.2" fill="#fff1dc"/><ellipse cx="61" cy="84" rx="8" ry="4.2" fill="#fff1dc"/><path d="M33 42.5 q17 8.5 34 0" stroke="#2c9e97" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="50" cy="49.6" r="2.6" fill="#e9c35a" stroke="#b8902c" stroke-width=".6"/></g></g><g id="fcHead"><path d="M34 20 L33 2 L46 13 Z M66 20 L67 2 L54 13 Z" fill="url(#kfurO)"/><path d="M36 15 L35.5 6 L42 12 Z M64 15 L64.5 6 L58 12 Z" fill="#f4a3b8"/><g id="fcCheek"><ellipse cx="50" cy="28" rx="20" ry="17" fill="url(#kfurO)"/></g><path d="M44 13 q1 4 0 7 M50 12 v8 M56 13 q-1 4 0 7" stroke="#c2702f" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/><ellipse cx="50" cy="35" rx="8" ry="5.5" fill="#fff1dc"/><ellipse cx="42" cy="26" rx="3.4" ry="3.9" fill="url(#keyeO)"/><ellipse cx="42.2" cy="26" rx="1.1" ry="3.2" fill="#10223a"/><circle cx="43.2" cy="24.6" r=".9" fill="#fff"/><ellipse cx="58" cy="26" rx="3.4" ry="3.9" fill="url(#keyeO)"/><ellipse cx="57.8" cy="26" rx="1.1" ry="3.2" fill="#10223a"/><circle cx="58.8" cy="24.6" r=".9" fill="#fff"/><path d="M48 32 H52 L50 34.4 Z" fill="#e0708f"/><path id="fcMouth" d="M50 34.4 q-2.5 3 -5 1.2 M50 34.4 q2.5 3 5 1.2" stroke="#8a4a1c" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M42 34 L26 31 M42 36 L26 37 M58 34 L74 31 M58 36 L74 37" stroke="#fff" stroke-width=".8" opacity=".75"/></g></svg></div><div class="fctxt"><b id="fcPct"></b><span id="fcLab"></span></div></div>
+        <div class="figs" id="figs"></div>
+      </section>
+      <section class="fcst" id="fcst" aria-live="polite"></section>
+      <form class="add" id="form" autocomplete="off">
+        <h2 id="ftitle" style="margin:0">Ajouter une opération</h2>
+        <div class="quick" id="quick" role="group" aria-label="Saisie rapide"></div>
+        <div class="seg" role="group" aria-label="Type">
+          <button type="button" id="tDep" aria-pressed="true">Dépense</button>
+          <button type="button" id="tRev" aria-pressed="false">Revenu</button>
+        </div>
+        <div class="row2">
+          <div><label for="fAmt">Montant (€)</label><input id="fAmt" type="number" inputmode="decimal" step="0.01" min="0.01" required placeholder="0,00"></div>
+          <div><label for="fDate">Date</label><input id="fDate" type="date" required></div>
+        </div>
+        <div><label for="fCat">Catégorie</label><select id="fCat"></select></div>
+        <div id="natBox" hidden><label for="fNat" id="natLab">Nature du loisir</label><div class="chips" id="chips" role="group" aria-label="Choix rapides"></div><input id="fNat" maxlength="40" list="natList" placeholder="ou écris-en une nouvelle"><datalist id="natList"></datalist></div>
+        <div><label for="fLab">Libellé (facultatif)</label><input id="fLab" maxlength="80" placeholder="ex. anniversaire, plein du mois"></div>
+        <div class="acts"><button class="pri" id="fOk">Ajouter</button><button type="button" id="fCancel" hidden>Annuler</button></div>
+      </form>
+    </div>
+    <section class="pic">
+      <h2>Dépenses : prévu et réel</h2>
+      <div class="mix" id="mix"></div>
+      <div class="mixl" id="mixl"></div>
+      <div class="key"><span><i></i>Dépensé</span><span><i class="o"></i>Au-delà du prévu</span><span><i class="p"></i>Prévu</span></div>
+      <div id="dep"></div>
+      <div class="sec"><h2>Revenus : prévu et reçu</h2><div id="rev"></div></div>
+    </section>
+  </div>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap low">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h2>Opérations du mois</h2><button class="lnk" id="csv" style="color:var(--ink)">Copier en CSV</button></div>
+    <div class="leg"><span><i></i>Dépense effectuée</span><span><i class="f"></i>À venir (en gris)</span></div>
+    <div class="scroll"><table><thead><tr><th>Date</th><th>Catégorie</th><th class="hide">Libellé</th><th class="n">Montant</th><th class="n">Solde</th><th></th></tr></thead><tbody id="list"></tbody><tfoot id="tot"></tfoot></table></div>
+    <p class="foot">Clique sur une ligne pour la modifier.</p>
+    <div class="fx" id="fx">
+      <div class="fxh"><h2>Charges fixes du mois</h2><span id="fxs"></span></div>
+      <div class="fxbar"><i id="fxbar"></i></div>
+      <div class="leg"><span><i class="c"></i>Déjà prélevée</span><span><i class="f"></i>À venir</span></div>
+      <div class="fxg" id="fxg"></div>
+    </div>
+  </div>
+  <div>
+    <h2>Budget prévu par mois</h2>
+    <div class="plist" id="plist"></div>
+    <form id="ncat" class="add" style="margin-top:16px">
+      <div><label for="nName">Nouvelle catégorie</label><input id="nName" maxlength="40" required placeholder="ex. Sport"></div>
+      <div class="row2">
+        <div><label for="nType">Type</label><select id="nType"><option value="d">Dépense</option><option value="r">Revenu</option></select></div>
+        <div><label for="nGrp">Groupe (dépense)</label><select id="nGrp"></select></div>
+      </div>
+      <div class="row2">
+        <div><label for="nPl">Prévu (€/mois)</label><input id="nPl" type="number" inputmode="decimal" step="1" min="0" value="0"></div>
+      </div>
+      <button>Ajouter la catégorie</button>
+    </form>
+    <p class="foot" id="where"></p>
+    <div class="bak">
+      <button type="button" id="exp">Exporter mes données</button>
+      <button type="button" id="imp">Importer…</button>
+      <input type="file" id="impf" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</div></section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="kfou" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a47a50"/><stop offset="1" stop-color="#5e3f26"/></linearGradient><linearGradient id="kfur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8b46a"/><stop offset="1" stop-color="#dd7a2c"/></linearGradient><pattern id="kpyj" width="2.2" height="2.2" patternUnits="userSpaceOnUse"><rect width="2.2" height="2.2" fill="#e3edff"/><rect width="1" height="2.2" fill="#3b6fd8"/></pattern><filter id="rough" x="-2%" y="-60%" width="104%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.16" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="rough2" x="-2%" y="-90%" width="104%" height="280%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.2" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter><linearGradient id="kchin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e7684"/><stop offset=".55" stop-color="#8e96a3"/><stop offset="1" stop-color="#a9b0bb"/></linearGradient><linearGradient id="kfurO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c383"/><stop offset="1" stop-color="#e39a52"/></linearGradient><radialGradient id="keyeO" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#d9c24a"/><stop offset="1" stop-color="#8fb143"/></radialGradient><pattern id="kvol" width="2.2" height="2.2" patternUnits="userSpaceOnUse"><rect width="2.2" height="2.2" fill="#fff"/><rect width="2.2" height="1" fill="#1f2430"/></pattern></defs></svg>
+<div id="toast" role="status"><span id="tmsg"></span><button id="tundo">Annuler</button></div>
+
+<script src="app.js"></script>
+</body>
+</html>
