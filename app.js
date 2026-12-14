@@ -20,7 +20,7 @@ const DEF=[['loyer','Loyer'],['eau','Eau'],['engie','Électricité'],['poubelle'
   .map(([id,name,t='d'])=>({k:'c_'+id,kind:'cat',t,name,planned:0}));
 /* groupes de dépenses */
 const GROUPS=[['Logement',['loyer','eau','engie','poubelle','maaf','bouygue']],['Alimentation',['courses']],['Voiture',['da_c5','da_dasia']],['Essence',['ess_c5','ess_dasia']],
-  ['Téléphonie',['lebara_sb','lebara_tb']],['Abonnements',['disney','adn','appel','revolut']],['Loisirs',['loisir']]];
+  ['Téléphonie',['lebara_sb','lebara_tb','lebara_nb','lebara_kb']],['Abonnements',['disney','adn','appel','revolut']],['Loisirs',['loisir']]];
 const GNAMES=[...GROUPS.map(g=>g[0]),'Autres'];
 const GMAP=Object.fromEntries(GROUPS.flatMap(([g,ks])=>ks.map(k=>['c_'+k,g])));
 const groupOf=c=>c.g||GMAP[c.k]||'Autres';
@@ -70,7 +70,7 @@ Object.assign(ICON,{
   umbrella:'<path d="M-1 2.5 A3.5 3.5 0 0 1 6 2.5 Z" fill="#12a46b"/><path d="M2.5 2.5 V6 a.8 .8 0 0 1 -1.6 0" stroke="#10223a" stroke-width=".6" fill="none"/>',
   sim:'<path d="M0 -1 H4.2 L6 .8 V7 H0 Z" fill="#fff" stroke="#8b5cf6" stroke-width=".6"/><rect x="1.2" y="2" width="3.4" height="3" rx=".5" fill="#ffd43b" stroke="#c8962b" stroke-width=".3"/>',
   coin:'<circle cx="2.5" cy="2.5" r="3" fill="#ffd43b" stroke="#c8962b" stroke-width=".5"/><path d="M3.5 1.2 A1.6 1.6 0 1 0 3.5 3.8 M1 2.2 H3 M1 2.9 H3" stroke="#a6761a" stroke-width=".5" fill="none"/>'});
-const FIXPREY={c_loyer:'blanket',c_eau:'bottle',c_engie:'bulb',c_poubelle:'trash',c_maaf:'umbrella',c_bouygue:'router',c_da_c5:'shield',c_da_dasia:'shield',c_disney:'popcorn',c_adn:'popcorn',c_appel:'cloud',c_revolut:'loot',c_lebara_sb:'sim',c_lebara_tb:'sim'};
+const FIXPREY={c_loyer:'blanket',c_eau:'bottle',c_engie:'bulb',c_poubelle:'trash',c_maaf:'umbrella',c_bouygue:'router',c_da_c5:'shield',c_da_dasia:'shield',c_disney:'popcorn',c_adn:'popcorn',c_appel:'cloud',c_revolut:'loot',c_lebara_sb:'sim',c_lebara_tb:'sim',c_lebara_nb:'sim',c_lebara_kb:'sim'};
 const RULES=[[/cine|film|popcorn/,'popcorn'],[/resto|restaurant|pizza|burger|kebab|mcdo|sushi|snack/,'pizza'],[/bien.?etre|massage|spa|coiff|ongle|beaute/,'flower'],[/sport|foot|salle|piscine|gym|velo/,'ball'],[/voyage|vacance|train|avion|hotel|week/,'suitcase'],[/cadeau|anniv|noel/,'gift'],[/jeu|console/,'dice'],[/shopping|vetement|habit|chaussure/,'bag'],[/sortie|concert|bar\b|soiree|parc|musee|spectacle/,'ticket']];
 function preyFor(k){
   if(k!=='c_loisir')return PREY[k]||ICON[FIXPREY[k]||'coin'];
@@ -417,7 +417,7 @@ new MutationObserver(ms=>{const done=new Set();for(const m of ms){const el=m.tar
 
 /* ===== La journée du gros chat ===== */
 const DAYPLAN=[['Logement','07:00','Le matin, à la maison','rgba(255,190,150,.55)'],['Alimentation','09:00','Au supermarché','transparent'],['Essence','11:00','À la station-service','transparent'],['Voiture','13:00','Au circuit','transparent'],['Téléphonie','15:00','En ville','rgba(255,235,200,.4)'],['Loisirs','17:00','À la fête foraine','rgba(255,170,110,.5)'],['Abonnements','21:00','Soirée au salon','rgba(70,80,170,.55)'],['Autres','22:00','Dernière course','rgba(70,80,170,.55)']];
-const PHR={c_loyer:'Le loyer, s’il te plaît !',c_eau:'Glou glou… l’eau !',c_engie:'Pour la lumière !',c_poubelle:'Les poubelles… ça sent !',c_maaf:'L’assurance, au cas où !',c_bouygue:'Sans moi, pas d’internet !',c_courses:'Le poisson, ça se paie !',c_da_c5:'L’assurance de la voiture !',c_da_dasia:'L’assurance de l’autre voiture !',c_ess_c5:'Le plein de la voiture !',c_ess_dasia:'Le plein de l’autre voiture !',c_lebara_sb:'Allô ? Mon forfait !',c_lebara_tb:'Allô ? Mon forfait !',c_disney:'Ce soir, un bon film !',c_adn:'Ce soir, des animés !',c_appel:'Pour le nuage !',c_revolut:'Haut les pattes ! C’est la banque !',c_loisir:'On s’amuse !'};
+const PHR={c_loyer:'Le loyer, s’il te plaît !',c_eau:'Glou glou… l’eau !',c_engie:'Pour la lumière !',c_poubelle:'Les poubelles… ça sent !',c_maaf:'L’assurance, au cas où !',c_bouygue:'Sans moi, pas d’internet !',c_courses:'Le poisson, ça se paie !',c_da_c5:'L’assurance de la voiture !',c_da_dasia:'L’assurance de l’autre voiture !',c_ess_c5:'Le plein de la voiture !',c_ess_dasia:'Le plein de l’autre voiture !',c_lebara_sb:'Allô ? Mon forfait !',c_lebara_tb:'Allô ? Mon forfait !',c_lebara_nb:'Allô ? Mon forfait !',c_lebara_kb:'Allô ? Mon forfait !',c_disney:'Ce soir, un bon film !',c_adn:'Ce soir, des animés !',c_appel:'Pour le nuage !',c_revolut:'Haut les pattes ! C’est la banque !',c_loisir:'On s’amuse !'};
 const OUCH=['Aïe !','Mon ventre…','Déjà ?!','Bon, d’accord…','Miaou, ça pique !','Tiens, voilà !','Encore ?!','Snif…'];
 /* Omaï : roux tigré, même silhouette que les petits chats pour garder les animations */
 const OMAI_COL='<path d="M25.9 11.2 q1.4 2.4 4.4 2.5" stroke="#2c9e97" stroke-width="1.35" fill="none" stroke-linecap="round"/><circle cx="29.4" cy="14.3" r=".7" fill="#e9c35a" stroke="#b8902c" stroke-width=".2"/>';
@@ -545,7 +545,7 @@ function showDetail(svg,stay){
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||!e.target.closest)return;const d=e.target.closest('.basket.dtl');if(d&&!d.contains(e.relatedTarget))showDetail(d,true)});
 document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse'||!e.target.closest)return;const d=e.target.closest('.basket.dtl');if(d&&!d.contains(e.relatedTarget))d.closest('.scn')?.querySelector(':scope>.bub.det')?.remove()});
 /* prélèvements fixes : jour du mois du prélèvement de chaque charge (comptée chaque mois dès que son prévu est > 0) */
-const PREL=[['c_loyer',5],['c_eau',15],['c_engie',16],['c_poubelle',1],['c_maaf',10],['c_bouygue',9],['c_da_c5',4],['c_da_dasia',11],['c_disney',18],['c_adn',15],['c_revolut',6],['c_lebara_sb',4],['c_lebara_tb',1],['c_appel',1]];
+const PREL=[['c_loyer',5],['c_eau',15],['c_engie',16],['c_poubelle',1],['c_maaf',10],['c_bouygue',9],['c_da_c5',4],['c_da_dasia',11],['c_disney',18],['c_adn',15],['c_revolut',6],['c_lebara_sb',4],['c_lebara_tb',1],['c_lebara_nb',12],['c_lebara_kb',20],['c_appel',1]];
 const SPLIT={};
 const fixedTx=()=>{
   const last=new Date(ym.y,ym.m,0).getDate(),C=cats(),out=[];
@@ -853,17 +853,19 @@ $('exp').onclick=()=>{
   toast('Fichier exporté.');
 };
 $('imp').onclick=()=>$('impf').click();
-$('impf').onchange=async e=>{
-  const f=e.target.files[0];e.target.value='';if(!f)return;
+function importText(txt){
   try{
-    const d=JSON.parse(await f.text()),src=d&&d.app==='budget'&&d.items&&typeof d.items==='object'?d.items:null;
+    const d=JSON.parse(txt),src=d&&d.app==='budget'&&d.items&&typeof d.items==='object'?d.items:null;
     if(!src)throw new Error('format');
     const ok=Object.values(src).every(o=>o&&typeof o.k==='string'&&(o.kind==='cat'||o.kind==='tx'));
     if(!ok)throw new Error('format');
-    if(!isDemo()&&!confirm('Remplacer toutes les données de ce navigateur par celles du fichier ?'))return;
-    items=new Map(Object.entries(src));persist();render();toast('Données importées.');
-  }catch(x){toast('Fichier non reconnu.')}
-};
+    if(!isDemo()&&!confirm('Remplacer toutes les données de ce navigateur par celles-ci ?'))return false;
+    items=new Map(Object.entries(src));persist();render();toast('Données importées.');return true;
+  }catch(x){toast('Données non reconnues.');return false}
+}
+$('impf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)importText(await f.text())};
+$('pst').onclick=()=>{$('pbox').hidden=!$('pbox').hidden;if(!$('pbox').hidden)$('ptxt').focus()};
+$('pok').onclick=()=>{if(importText($('ptxt').value.trim())){$('ptxt').value='';$('pbox').hidden=true}};
 
 resetForm();initStore();
 }
